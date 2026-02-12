@@ -15,7 +15,7 @@ A standalone QR code generator with live customization controls.
 
 ## Run
 
-1. Open `index.html` in your browser or open qr.fzmn.de
+1. Open `index.html` in your browser or open https://www.qr.fzmn.de/
 2. Enter content and customize the style.
 3. Click **Download** to save the QR code.
 
