@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom QR Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://unpkg.com/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="ambient"></div>
+  <main class="layout">
+    <section class="panel controls">
+      <header class="hero">
+        <p class="eyebrow">QR CODE GENERATOR</p>
+        <h1>Custom QR Studio</h1>
+        <p>Create a QR code and tune its look, color, shape, and logo in real time.</p>
+      </header>
+
+      <section class="control-group">
+        <h2>Content</h2>
+        <label for="dataInput">Text or URL</label>
+        <textarea id="dataInput" rows="3" placeholder="https://your-link.com"></textarea>
+      </section>
+
+      <section class="control-group grid two-col">
+        <h2>Layout</h2>
+        <div>
+          <label for="sizeInput">Size (<span id="sizeValue">320</span>px)</label>
+          <input id="sizeInput" type="range" min="160" max="800" step="10" value="320">
+        </div>
+        <div>
+          <label for="marginInput">Margin (<span id="marginValue">8</span>px)</label>
+          <input id="marginInput" type="range" min="0" max="40" step="1" value="8">
+        </div>
+        <div>
+          <label for="errorCorrectionInput">Error correction</label>
+          <select id="errorCorrectionInput">
+            <option value="L">Low (L)</option>
+            <option value="M" selected>Medium (M)</option>
+            <option value="Q">Quartile (Q)</option>
+            <option value="H">High (H)</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="control-group grid two-col">
+        <h2>Style</h2>
+        <div>
+          <label for="dotsTypeInput">Module style</label>
+          <select id="dotsTypeInput">
+            <option value="rounded" selected>Rounded</option>
+            <option value="square">Square</option>
+            <option value="dots">Dots</option>
+            <option value="classy">Classy</option>
+            <option value="classy-rounded">Classy rounded</option>
+            <option value="extra-rounded">Extra rounded</option>
+          </select>
+        </div>
+        <div>
+          <label for="cornersSquareTypeInput">Corner square style</label>
+          <select id="cornersSquareTypeInput">
+            <option value="square">Square</option>
+            <option value="dot">Dot</option>
+            <option value="extra-rounded" selected>Extra rounded</option>
+          </select>
+        </div>
+        <div>
+          <label for="cornersDotTypeInput">Corner dot style</label>
+          <select id="cornersDotTypeInput">
+            <option value="square">Square</option>
+            <option value="dot" selected>Dot</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="control-group grid two-col">
+        <h2>Colors</h2>
+        <div>
+          <label for="dotsColorInput">Primary color</label>
+          <input id="dotsColorInput" type="color" value="#0e3a43">
+        </div>
+        <div>
+          <label for="backgroundColorInput">Background color</label>
+          <input id="backgroundColorInput" type="color" value="#f6f1e8">
+        </div>
+        <div class="toggle-wrap">
+          <label for="transparentBackgroundInput">Transparent background</label>
+          <input id="transparentBackgroundInput" type="checkbox">
+        </div>
+        <div class="toggle-wrap">
+          <label for="useGradientInput">Gradient modules</label>
+          <input id="useGradientInput" type="checkbox">
+        </div>
+        <div>
+          <label for="gradientColorInput">Gradient end color</label>
+          <input id="gradientColorInput" type="color" value="#ff8b3d">
+        </div>
+        <div>
+          <label for="gradientRotationInput">Gradient angle (<span id="rotationValue">45</span>deg)</label>
+          <input id="gradientRotationInput" type="range" min="0" max="360" step="1" value="45">
+        </div>
+      </section>
+
+      <section class="control-group grid two-col">
+        <h2>Logo</h2>
+        <div>
+          <label for="logoInput">Upload logo</label>
+          <input id="logoInput" type="file" accept="image/*">
+        </div>
+        <div class="button-row">
+          <button type="button" id="clearLogoBtn" class="secondary">Clear logo</button>
+        </div>
+        <div>
+          <label for="logoSizeInput">Logo size (<span id="logoSizeValue">35</span>%)</label>
+          <input id="logoSizeInput" type="range" min="10" max="50" step="1" value="35">
+        </div>
+        <div>
+          <label for="logoMarginInput">Logo margin (<span id="logoMarginValue">6</span>px)</label>
+          <input id="logoMarginInput" type="range" min="0" max="20" step="1" value="6">
+        </div>
+        <div class="toggle-wrap">
+          <label for="hideBackgroundDotsInput">Hide dots behind logo</label>
+          <input id="hideBackgroundDotsInput" type="checkbox" checked>
+        </div>
+        <div class="toggle-wrap">
+          <label for="logoShieldInput">Logo shield</label>
+          <input id="logoShieldInput" type="checkbox" checked>
+        </div>
+        <div>
+          <label for="logoShieldColorInput">Shield color</label>
+          <input id="logoShieldColorInput" type="color" value="#ffffff">
+        </div>
+        <div>
+          <label for="logoShieldPaddingInput">Shield padding (<span id="logoShieldPaddingValue">10</span>px)</label>
+          <input id="logoShieldPaddingInput" type="range" min="0" max="28" step="1" value="10">
+        </div>
+        <div>
+          <label for="logoShieldRadiusInput">Shield radius (<span id="logoShieldRadiusValue">12</span>px)</label>
+          <input id="logoShieldRadiusInput" type="range" min="0" max="40" step="1" value="12">
+        </div>
+        <div>
+          <label for="logoShieldBorderWidthInput">Shield border (<span id="logoShieldBorderWidthValue">0</span>px)</label>
+          <input id="logoShieldBorderWidthInput" type="range" min="0" max="14" step="1" value="0">
+        </div>
+        <div>
+          <label for="logoShieldBorderColorInput">Border color</label>
+          <input id="logoShieldBorderColorInput" type="color" value="#ffffff">
+        </div>
+        <div class="toggle-wrap">
+          <label for="boostErrorCorrectionInput">Auto-boost correction for logo</label>
+          <input id="boostErrorCorrectionInput" type="checkbox" checked>
+        </div>
+      </section>
+
+      <section class="control-group grid two-col">
+        <h2>Export</h2>
+        <div>
+          <label for="filenameInput">File name</label>
+          <input id="filenameInput" type="text" value="custom-qr">
+        </div>
+        <div>
+          <label for="formatInput">Format</label>
+          <select id="formatInput">
+            <option value="png" selected>PNG</option>
+            <option value="svg">SVG</option>
+            <option value="jpeg">JPEG</option>
+          </select>
+        </div>
+        <div class="button-row stretch">
+          <button type="button" id="randomizeBtn" class="secondary">Random style</button>
+          <button type="button" id="resetBtn" class="secondary">Reset</button>
+          <button type="button" id="downloadBtn" class="primary">Download</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="preview-header">
+        <h2>Preview</h2>
+        <p id="statusText">Ready</p>
+      </div>
+      <div class="preview-frame">
+        <div id="qrMount" aria-live="polite"></div>
+      </div>
+      <p class="hint">Tip: High error correction improves scan reliability when using logos.</p>
+    </section>
+  </main>
+</body>
+</html>
